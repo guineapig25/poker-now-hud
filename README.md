@@ -17,7 +17,7 @@ Open or create a Poker Now table. The HUD works when you're seated or spectating
 
 ## Look up a player
 
-Open the extension and type all or part of a Poker Now username in **Player search**. Select a match to see its recorded game and table-size splits, from most hands to fewest. Search ignores capitalization, while stats for usernames such as `James` and `james` stay separate.
+Open the extension and type all or part of a Poker Now username in **Player search**. Select a match to see its recorded game and table-size splits, from most hands to fewest. Search ignores capitalization, while stats for usernames such as `John` and `john` stay separate.
 
 Hands are grouped by game type and by how many players were dealt in (**HU**, **3–6max**, or **7–10max**). The badge header shows the split it is displaying. The number in parentheses counts the hands that contributed to the player's stats for that split.
 
@@ -29,13 +29,13 @@ Hands are grouped by game type and by how many players were dealt in (**HU**, **
 2. Put the file in **Poker Now Seat Stats → JSON Inbox** inside your selected history folder.
 3. Leave Chrome running for the next background check, usually within a minute, or click **Sync histories** to import immediately.
 
-You can rename the JSON before dropping it in the inbox. Imports work with **Log hands** off and all Poker Now tabs closed. The extension skips an in-progress hand and counts overlaps with live capture only once. It removes the JSON after saving the hands in Chrome and writing the H2N4 file. If an import fails, the JSON stays in the inbox and the error appears in settings.
+Imports work with **Log hands** off and all Poker Now tabs closed. The extension skips an in-progress hand and counts overlaps with live capture only once. It removes the JSON after saving the hands in Chrome and writing the H2N4 file. If an import fails, the JSON stays in the inbox and the error appears in settings.
 
 ### Manage saved histories
 
 The extension saves per-table text files in **Poker Now Seat Stats** inside the folder you chose. A new file starts out as `PokerNow-<table-id>.txt`. You can rename or delete a managed file in **Saved table histories** or directly in the folder. The change syncs both ways, and deleting a history removes those hands from the HUD stats. If live logging continues at that table, a later hand can start a fresh history.
 
-If Chrome asks for folder access again, open the extension settings and click **Restore folder access**. H2N4 exports use a PokerStars-style header and Poker Now chip amounts. Card and action details depend on what Poker Now makes available. Hand2Note 4 desktop import and tournament exports are unverified.
+If Chrome asks for folder access again, open the extension settings and click **Restore folder access**. H2N4 exports use a PokerStars-style header and Poker Now chip amounts. Card and action details depend on what Poker Now makes available.
 
 ## What the stats mean
 
