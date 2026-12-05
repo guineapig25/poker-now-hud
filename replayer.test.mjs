@@ -13,15 +13,23 @@ const fixture = (number, events) => ({
 });
 const blinds = [event(3, 1, 1), event(2, 2, 2)];
 const settlement = [event(11, 1), event(16, 2, 1), event(15), event(10, 2, 2)];
-const read = hands => parseReplayer(JSON.stringify({gameId: table, hands}), table);
+const read = hands => parseReplayer(JSON.stringify({gameId: table, hands}));
 
 test('imports settled hands and skips the current hand in either export order', () => {
   const previous = fixture(251, [...blinds, ...settlement]);
   const current = fixture(252, blinds);
   for (const entries of [[previous, current], [current, previous]]) {
     const parsed = read(entries);
+    assert.equal(parsed.table, table);
     assert.deepEqual(parsed.hands.map(hand => hand.number), [251]);
     assert.deepEqual(parsed.inProgress, [252]);
+  }
+});
+
+test('rejects exports without a safe table identifier in the JSON', () => {
+  const hands = [fixture(251, [...blinds, ...settlement])];
+  for (const gameId of [undefined, './invalid-table', 123456]) {
+    assert.throws(() => parseReplayer(JSON.stringify({gameId, hands})), /valid gameId/);
   }
 });
 

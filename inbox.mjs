@@ -1,8 +1,6 @@
 import {exportTable, importHands, read, set} from './store.mjs';
 import {parseReplayer} from './replayer.mjs';
 
-const exportName = /^poker-now-hands-game-([A-Za-z0-9_-]{6,80})(?: \(\d+\))?\.json$/i;
-
 export async function scanInbox() {
   return navigator.locks.request('replayer-inbox', async () => {
     const directory = await read('settings', 'directory');
@@ -11,12 +9,11 @@ export async function scanInbox() {
     const inbox = await folder.getDirectoryHandle('JSON Inbox', {create: true});
     const summary = {files: 0, added: 0, duplicates: 0, inProgress: 0, errors: []};
     for await (const [name, handle] of inbox) {
-      const table = exportName.exec(name)?.[1];
-      if (!table || handle.kind !== 'file') continue;
+      if (handle.kind !== 'file' || !/\.json$/i.test(name)) continue;
       try {
         const original = await handle.getFile();
         const text = await original.text();
-        const {hands, inProgress} = parseReplayer(text, table);
+        const {table, hands, inProgress} = parseReplayer(text);
         if (!hands.length) throw new Error('This download contains only an in-progress hand.');
         const added = await importHands(table, hands);
         if (!await exportTable(table, directory, {rewrite: true})) {

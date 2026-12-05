@@ -139,10 +139,12 @@ function parseHand(raw, playerId, isLatest) {
   };
 }
 
-export function parseReplayer(text, table) {
+export function parseReplayer(text) {
   const data = JSON.parse(text);
-  if (data?.gameId !== table || !Array.isArray(data.hands) || !data.hands.length) {
-    throw new Error('Expected a Poker Now Replayer export for this table with completed hands');
+  const table = data?.gameId;
+  if (typeof table !== 'string' || !/^[A-Za-z0-9_-]{6,80}$/.test(table)
+    || !Array.isArray(data.hands) || !data.hands.length) {
+    throw new Error('Expected a Poker Now Replayer export with a valid gameId and hands');
   }
   const latest = data.hands.reduce((highest, raw) => {
     const number = Number(raw?.number);
@@ -160,5 +162,5 @@ export function parseReplayer(text, table) {
       throw new Error('Hand ' + (raw?.number ?? '?') + ': ' + error.message);
     }
   }
-  return {hands, inProgress: [...new Set(inProgress)]};
+  return {table, hands, inProgress: [...new Set(inProgress)]};
 }
