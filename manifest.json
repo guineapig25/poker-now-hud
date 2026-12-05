@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Poker Now Seat Stats",
+  "version": "0.1.0",
+  "description": "Local hand histories and lifetime seat statistics for Poker Now.",
+  "background": {
+    "service_worker": "background.mjs",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Poker Now Seat Stats settings",
+    "default_icon": {
+      "16": "icons/pokernow-16.png",
+      "32": "icons/pokernow-32.png",
+      "60": "icons/pokernow-60.png"
+    }
+  },
+  "options_page": "panel.html",
+  "permissions": [
+    "unlimitedStorage",
+    "storage",
+    "alarms"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.pokernow.com/*",
+        "https://*.pokernow.club/*"
+      ],
+      "js": [
+        "table.js"
+      ],
+      "css": [
+        "table.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/pokernow-16.png",
+    "32": "icons/pokernow-32.png",
+    "60": "icons/pokernow-60.png"
+  }
+}

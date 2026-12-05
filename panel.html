@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poker Now Seat Stats</title>
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.mjs"></script>
+  <script type="module" src="player-search.mjs"></script>
+</head>
+<body>
+  <main>
+    <h1>Poker Now Seat Stats</h1>
+    <label class="logging-switch">
+      <input id="log-hands" type="checkbox" role="switch" disabled>
+      <span>Log hands</span>
+    </label>
+    <p>Turning logging on captures hands that finish while the table is open.</p>
+    <label class="logging-switch">
+      <input id="show-hud" type="checkbox" role="switch" disabled>
+      <span>Show HUD</span>
+    </label>
+    <p>Show player stats at the table. Hand logging follows its own switch.</p>
+    <section aria-labelledby="player-search-heading">
+      <h2 id="player-search-heading">Player search</h2>
+      <label for="player-search">Poker Now username</label>
+      <input id="player-search" type="search" placeholder="Search saved players" autocomplete="off" spellcheck="false">
+      <p id="player-search-status" role="status"></p>
+      <ul id="player-matches" aria-label="Matching players"></ul>
+      <div id="player-stats"></div>
+    </section>
+    <h2>Hand history folder</h2>
+    <p>Choose where to save a separate H2N4-format text file for each tracked table.</p>
+    <div class="actions">
+      <button id="choose">Choose folder</button>
+      <button id="sync" disabled>Sync histories</button>
+    </div>
+    <p id="status" role="status">Checking folder access…</p>
+    <section aria-labelledby="histories-heading">
+      <h2 id="histories-heading">Saved table histories</h2>
+      <p>Renaming or deleting a history also updates its .txt file. Changes made in the selected folder sync back here.</p>
+      <p id="history-status" role="status"></p>
+      <ul id="histories"></ul>
+    </section>
+  </main>
+</body>
+</html>

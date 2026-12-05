@@ -1,0 +1,125 @@
+.pn-seat-stats-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.pn-seat-stats {
+  position: absolute;
+  transform: translateX(-50%);
+  display: block;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(calc(100vw - 8px), 260px);
+  padding: 2px 5px 3px;
+  border: 1px solid #608985;
+  border-radius: 4px;
+  background: #102425;
+  color: #e6fbf7;
+  font: 600 clamp(8px, 1vw, 10px)/1.25 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.pn-seat-stats-header,
+.pn-seat-stats-handle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pn-seat-stats-header {
+  margin-bottom: 2px;
+}
+
+.pn-seat-stats-handle {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+}
+
+.pn-seat-stats-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 750;
+}
+
+.pn-seat-stats-count {
+  flex: none;
+  color: #b9d1cf;
+}
+
+.pn-seat-stats-scope {
+  flex: none;
+  margin-left: auto;
+  color: #b9d1cf;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+.pn-seat-stats-scope[hidden] {
+  display: none;
+}
+
+.pn-seat-stats-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #608985;
+  border-radius: 3px;
+  background: #223c3c;
+  color: inherit;
+  font: 750 13px/1 system-ui, sans-serif;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.pn-seat-stats-toggle:hover {
+  background: #315251;
+}
+
+.pn-seat-stats-handle:focus-visible,
+.pn-seat-stats-toggle:focus-visible {
+  outline: 2px solid #e6fbf7;
+  outline-offset: 1px;
+}
+
+.pn-seat-stats-dragging {
+  z-index: 1;
+}
+
+.pn-seat-stats-dragging .pn-seat-stats-handle {
+  cursor: grabbing;
+}
+
+.pn-seat-stats-headline,
+.pn-seat-stats-details {
+  white-space: pre-wrap;
+}
+
+.pn-seat-stats-details[hidden] {
+  display: none;
+}
+
+.pn-seat-stats-status {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  max-width: min(480px, 70vw);
+  padding: 6px 9px;
+  border-radius: 4px;
+  background: #102425;
+  color: #e6fbf7;
+  font: 12px/1.35 system-ui, sans-serif;
+}
